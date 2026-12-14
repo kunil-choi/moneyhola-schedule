@@ -119,6 +119,9 @@ function loadMemoUI() {
   document.getElementById('memo-yye').value  = d.yye  || '';
   document.getElementById('memo-cgil').value = d.cgil || '';
   document.getElementById('memo-etc').value  = d.etc  || '';
+  // 최건일 근태 입력란: 이번 주 이후 주간에서는 숨김 (지난 주 및 이미 입력된 내용은 유지)
+  const show = weekStart < getMon(new Date()) || !!d.cgil;
+  document.getElementById('memo-cgil-item').style.display = show ? '' : 'none';
 }
 
 // ── 메모 저장 ──
