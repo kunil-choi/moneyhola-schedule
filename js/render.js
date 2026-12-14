@@ -1,7 +1,8 @@
 // ── 화면 렌더링 ──
 
 function timeOpts(v){return TIMES.map(t=>`<option value="${esc(t)}"${t===v?' selected':''}>${t||'-- 시간 --'}</option>`).join('');}
-function prodOpts(v){return PRODUCERS.map(p=>`<option value="${esc(p)}"${p===v?' selected':''}>${p||'-- 제작자 --'}</option>`).join('');}
+// 기존 데이터에 남아 있는 값(예: 삭제된 제작자)은 저장 시 지워지지 않도록 그 슬롯에서만 보여줌
+function prodOpts(v){const list=(v&&!PRODUCERS.includes(v))?[...PRODUCERS,v]:PRODUCERS;return list.map(p=>`<option value="${esc(p)}"${p===v?' selected':''}>${p||'-- 제작자 --'}</option>`).join('');}
 function editOpts(v){return EDITORS.map(e=>`<option value="${esc(e)}"${e===v?' selected':''}>${e||'-- 편집자 --'}</option>`).join('');}
 
 function slotRowHTML(key, idx, s, isFirst, dateLabel, dow){
