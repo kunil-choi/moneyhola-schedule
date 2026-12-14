@@ -2,6 +2,9 @@
 
 const CAL_API = 'https://script.google.com/macros/s/AKfycbxdV0OnmYLFCZl_QhI_DPyz2hEZyEruaR72HFuSFhO4KD9cOB7bmSHIocYmRYQX5e8V/exec';
 
+// 개인 구글 캘린더 연동 on/off (부서 이동으로 중단: false). 다시 켜려면 true 로 변경
+const CAL_SYNC_ENABLED = false;
+
 let weekStart = getMon(new Date());
 
 // ── 현재 화면에서 데이터 수집 ──
@@ -83,7 +86,7 @@ async function saveAll() {
       (s.prod === '최건일' || s.prod === '양영은')
     );
 
-    if (hasTarget) {
+    if (hasTarget && CAL_SYNC_ENABLED) {
       fetch(`${CAL_API}?action=sync&dateKey=${dateKey}`)
         .then(r => r.json())
         .then(res => {
