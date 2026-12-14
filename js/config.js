@@ -1,5 +1,5 @@
 // ── API 및 팀 설정 ──
-const PRODUCERS = ['', '양영은', '최건일'];
+const PRODUCERS = ['', '양영은'];
 const EDITORS   = ['', '박채빈', '김태환', '외주'];
 const TIMES     = ['', ...(function(){
                    const list=[];
